@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>李佳 LI JIA — 社媒运营作品集</title>
+<meta name="description" content="李佳的社媒运营作品集：国内社媒运营、海外社媒运营与视频作品。">
+<style>
+  :root{--paper:#f7f5ef;--ink:#111;--grey:#6f6c66;--line:#111;--soft:#e9e5da}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:20;background:rgba(247,245,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;justify-content:space-between;align-items:center;height:60px}
+  .logo{font-weight:700;letter-spacing:.22em;font-size:15px}
+  .logo small{font-weight:400;letter-spacing:.3em;color:var(--grey);margin-left:10px;font-size:11px}
+  nav{display:flex;gap:26px;font-size:14px}
+  nav a{position:relative;padding:4px 0}
+  nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--ink);transition:width .25s}
+  nav a:hover::after{width:100%}
+  @media(max-width:640px){nav{gap:14px;font-size:13px}.logo small{display:none}}
+
+  /* hero */
+  .hero{padding:64px 0 52px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .eyebrow{font-size:12px;letter-spacing:.42em;color:var(--grey);margin-bottom:22px}
+  h1{font-size:clamp(46px,7vw,86px);line-height:1.12;font-weight:700;letter-spacing:.02em}
+  h1 .thin{font-weight:300}
+  .lead{margin-top:26px;font-size:17px;max-width:30em;color:#2b2b2b}
+  .tags{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+  .tag{border:1px solid var(--ink);border-radius:999px;padding:5px 16px;font-size:13px;transition:.2s}
+  .tag:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+  @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:44px}}
+
+  /* word search game */
+  .game{position:relative;padding:8px 4px 4px}
+  .game-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+  .game-title{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:17px}
+  .game-score{font-size:13px;letter-spacing:.14em;color:var(--grey)}
+  .board{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;user-select:none}
+  .cell{
+    aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+    font-family:"Courier New",monospace;font-size:clamp(16px,3.4vw,26px);
+    color:#b9b3a4;cursor:pointer;border-radius:50%;transition:.15s;text-transform:uppercase;
+  }
+  .cell:hover{color:var(--ink);background:var(--soft)}
+  .cell.pick{background:var(--ink);color:var(--paper)}
+  .cell.found{color:var(--ink);font-weight:700;background:transparent;box-shadow:inset 0 0 0 1.6px var(--ink)}
+  .cell.hint{color:var(--ink);background:var(--soft)}
+  .wordlist{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-family:"Courier New",monospace;font-size:14px;letter-spacing:.08em}
+  .wordlist span{color:var(--grey);transition:.2s}
+  .wordlist span.done{color:var(--ink);font-weight:700;text-decoration:line-through;text-decoration-thickness:1.6px}
+  .game-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+  .game-tip{font-size:13px;color:var(--grey)}
+  .hint-btn{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:4px 16px;font-size:13px;cursor:pointer;font-family:inherit;transition:.2s}
+  .hint-btn:hover{background:var(--ink);color:var(--paper)}
+  .anno{position:absolute;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:15px;pointer-events:none;white-space:nowrap}
+  .anno-1{top:-26px;left:2px;transform:rotate(-3deg)}
+  .anno-2{top:34%;right:-6px;transform:rotate(90deg);transform-origin:right center}
+  @media(max-width:640px){.anno-2{display:none}}
+
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:12px 0}
+  .marquee div{display:inline-block;animation:scroll 26s linear infinite;font-size:14px;letter-spacing:.34em}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* platform numbers */
+  .numbers{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+  .num{padding:32px 22px;border-right:1px solid var(--line);transition:.2s}
+  .num:last-child{border-right:none}
+  .num:hover{background:var(--ink);color:var(--paper)}
+  .num:hover .plat,.num:hover span{color:#cfcabf}
+  .num .plat{font-size:13px;font-weight:700;letter-spacing:.3em;color:var(--grey);margin-bottom:8px}
+  .num b{display:block;font-size:clamp(30px,4.4vw,48px);font-weight:700;line-height:1.1}
+  .num span{font-size:13px;color:var(--grey);letter-spacing:.06em}
+  @media(max-width:820px){.numbers{grid-template-columns:1fr 1fr}.num:nth-child(2){border-right:none}.num{border-bottom:1px solid var(--soft)}}
+
+  section{padding:80px 0 20px}
+  .sec-head{display:flex;align-items:baseline;gap:20px;border-bottom:2px solid var(--line);padding-bottom:18px;margin-bottom:14px}
+  .sec-no{font-size:15px;letter-spacing:.3em;color:var(--grey)}
+  h2{font-size:clamp(30px,4.6vw,46px);font-weight:700;letter-spacing:.04em}
+  .sec-en{margin-left:auto;font-size:12px;letter-spacing:.34em;color:var(--grey)}
+  .sec-intro{color:#333;max-width:44em;margin:18px 0 34px;font-size:16px}
+  @media(max-width:640px){.sec-en{display:none}}
+  .meta{font-size:12px;letter-spacing:.3em;color:var(--grey);margin-bottom:8px}
+  h3{font-size:23px;font-weight:700;margin-bottom:12px}
+  .desc{color:#333;font-size:15px}
+  .result{margin-top:18px;font-size:15px}
+  .result b{font-size:26px;font-weight:700;margin-right:6px}
+  .chips{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--ink);border-radius:999px;padding:2px 12px;font-size:12px}
+  .card-link{display:inline-block;margin-top:16px;font-size:14px;border-bottom:1px solid currentColor;padding-bottom:2px;cursor:pointer;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;color:inherit}
+
+  /* works: notes */
+  .notes{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px}
+  @media(max-width:860px){.notes{grid-template-columns:1fr}}
+  .note-card{border:1px solid var(--line);background:#fffdf8;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+  .note-card:hover{transform:translateY(-5px);box-shadow:7px 7px 0 var(--ink)}
+  .note-cover{background:var(--ink);color:var(--paper);padding:34px 30px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+  .note-cover .kicker{font-size:11px;letter-spacing:.34em;color:#b9b3a4}
+  .note-cover .t{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:29px;line-height:1.45;font-weight:700}
+  .note-cover .author{font-size:13px;color:#cfcabf;letter-spacing:.1em}
+  .note-body{padding:22px 26px 26px}
+  .note-stats{display:flex;gap:26px;font-size:14px;color:#333}
+  .note-stats b{font-size:20px}
+  .note-text{display:none;margin-top:16px;border-top:1px dashed #b9b3a4;padding-top:16px;font-size:14px;color:#333;white-space:pre-line;max-height:420px;overflow:auto}
+  .note-card.open .note-text{display:block}
+  .note-actions{display:flex;gap:22px;flex-wrap:wrap}
+
+  /* works: media */
+  .media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:960px){.media-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.media-grid{grid-template-columns:1fr}}
+  .video{border:1px solid var(--line);background:#fffdf8;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+  .video:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:7px 7px 0 var(--ink)}
+  .frame{aspect-ratio:9/12;border-bottom:1px solid var(--line);position:relative;overflow:hidden;background:#111;cursor:pointer}
+  .frame img,.frame video{width:100%;height:100%;object-fit:cover;display:block}
+  .frame img{filter:grayscale(.85);transition:filter .3s}
+  .video:hover .frame img{filter:grayscale(0)}
+  .play{position:absolute;inset:0;margin:auto;width:70px;height:70px;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(17,17,17,.35);pointer-events:none}
+  .play svg{width:23px;height:23px;margin-left:4px}
+  .play path{fill:#fff}
+  .v-body{padding:20px 20px 24px}
+  .v-body h3{font-size:19px;margin-bottom:8px}
+  .v-body p{font-size:14px;color:#333}
+  .v-body .result b{font-size:22px}
+
+  /* works: data showcase */
+  .note-cover-img{width:100%;height:auto;display:block;border-bottom:1px solid var(--line);cursor:zoom-in}
+  .showcase{border:1px solid var(--line);background:#fffdf8;margin-bottom:22px;overflow:hidden}
+  .showcase-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 22px;padding:24px 30px 6px}
+  .showcase-head .platform{margin:0}
+  .showcase-head h3{margin:0;font-size:26px}
+  .showcase-head .spacer{flex:1}
+  .data-row{display:flex;flex-wrap:wrap;gap:14px 44px;padding:16px 30px 24px}
+  .data-row div b{display:block;font-size:clamp(28px,4vw,42px);line-height:1.1}
+  .data-row div span{font-size:13px;color:var(--grey);letter-spacing:.1em}
+  .shot{cursor:zoom-in;overflow:hidden;border-top:1px solid var(--line)}
+  .shot img{width:100%;display:block;transition:transform .35s}
+  .shot:hover img{transform:scale(1.015)}
+  .tk-layout{display:grid;grid-template-columns:.92fr 1.08fr}
+  @media(max-width:820px){.tk-layout{grid-template-columns:1fr}}
+  .tk-layout .shot{border-top:none;border-right:1px solid var(--line)}
+  @media(max-width:820px){.tk-layout .shot{border-right:none;border-bottom:1px solid var(--line)}}
+  .tk-side{padding:8px 0 10px}
+  .tk-side .data-row{flex-direction:column;gap:20px}
+  .fb-shots{display:grid;grid-template-columns:1fr}
+  @media(max-width:820px){.fb-shots{grid-template-columns:1fr}}
+  .fb-shots figure{margin:0}
+  .fb-shots figure:first-child{border-bottom:1px solid var(--line)}
+  @media(max-width:820px){.fb-shots figure:first-child{border-right:none}}
+  .fb-shots .shot{height:auto}
+  .fb-shots .shot img{height:auto;object-fit:contain}
+  .fb-shots figcaption{padding:14px 20px;font-size:14px;border-top:1px solid var(--soft)}
+  .fb-shots figcaption b{font-size:17px;margin-right:8px}
+
+  /* domestic accounts */
+  .accounts{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px}
+  @media(max-width:860px){.accounts{grid-template-columns:1fr}}
+  .account{border:1px solid var(--line);padding:32px;display:flex;gap:24px;align-items:center;transition:.25s;background:#fffdf8}
+  .account:hover{background:var(--ink);color:var(--paper);transform:translateY(-4px);box-shadow:7px 7px 0 rgba(17,17,17,.25)}
+  .account:hover .desc,.account:hover .meta{color:#cfcabf}
+  .account img{width:104px;height:104px;border-radius:50%;object-fit:cover;border:2px solid var(--ink);flex:none}
+  .account h3{font-size:26px;margin-bottom:6px}
+  .wide{border:1px solid var(--line);padding:30px 34px;display:flex;flex-wrap:wrap;gap:14px 44px;align-items:center;transition:.25s;background:#fffdf8}
+  .wide:hover{background:var(--ink);color:var(--paper)}
+  .wide:hover .desc{color:#cfcabf}
+  .wide h3{margin:0;font-size:21px}
+  .wide .desc{flex:1;min-width:280px}
+  .wide .result{margin:0}
+
+  /* overseas */
+  .big-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+  @media(max-width:820px){.big-grid{grid-template-columns:1fr}}
+  .big-card{padding:44px 40px;transition:.25s}
+  .big-card:first-child{border-right:1px solid var(--line)}
+  @media(max-width:820px){.big-card:first-child{border-right:none;border-bottom:1px solid var(--line)}}
+  .big-card:hover{background:var(--ink);color:var(--paper)}
+  .big-card:hover .platform,.big-card:hover .desc{color:#cfcabf}
+  .platform{font-size:15px;font-weight:700;letter-spacing:.34em;color:var(--grey);margin-bottom:16px}
+  .big-num{font-size:clamp(52px,7vw,84px);font-weight:700;line-height:1.05}
+  .big-num small{font-size:22px;font-weight:400;margin-left:6px}
+  .big-sub{font-size:17px;margin:10px 0 16px}
+  .big-card .desc{font-size:15px}
+  .posters-head{display:flex;align-items:baseline;gap:18px;margin:44px 0 18px}
+  .posters-head h3{margin:0;font-size:24px}
+  .posters-head span{color:var(--grey);font-size:14px}
+  .posters{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:860px){.posters{grid-template-columns:1fr 1fr}}
+  .poster{border:1px solid var(--line);overflow:hidden;cursor:zoom-in;transition:transform .25s,box-shadow .25s;background:#111}
+  .poster:hover{transform:translateY(-6px) rotate(-.8deg);box-shadow:7px 7px 0 var(--ink)}
+  .poster img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;filter:grayscale(.9);transition:filter .3s}
+  .poster:hover img{filter:grayscale(0)}
+  .poster figcaption{padding:12px 14px;font-size:13px;background:#fffdf8}
+
+
+  /* video player */
+  .player-wrap{border:1px solid var(--line);background:#fffdf8}
+  .player-stage{background:#111;display:flex;justify-content:center}
+  .player-stage video{max-width:100%;height:min(640px,78vh);aspect-ratio:9/13;object-fit:cover;display:block;background:#111}
+  .player-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding:20px 26px;border-top:1px solid var(--line)}
+  .player-bar h3{margin:0;font-size:22px}
+  .player-bar .spacer{flex:1}
+  .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  @media(max-width:640px){.thumbs{grid-template-columns:1fr 1fr}}
+  .thumb{border:1px solid var(--line);background:#fffdf8;cursor:pointer;padding:0;text-align:left;font-family:inherit;transition:.2s;overflow:hidden}
+  .thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;filter:grayscale(.9);transition:.25s}
+  .thumb:hover img,.thumb.active img{filter:grayscale(0)}
+  .thumb:hover{transform:translateY(-4px);box-shadow:6px 6px 0 var(--ink)}
+  .thumb.active{box-shadow:6px 6px 0 var(--ink)}
+  .thumb .t-body{padding:14px 18px}
+  .thumb .t-body b{font-size:17px;display:block}
+  .thumb .t-body span{font-size:13px;color:var(--grey)}
+  .thumb.active .t-body{background:var(--ink);color:var(--paper)}
+  .thumb.active .t-body span{color:#cfcabf}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:10px 0 70px}
+  @media(max-width:820px){.about{grid-template-columns:1fr}}
+  .about p{font-size:16px;color:#2b2b2b;margin-bottom:16px}
+  .facts{border-top:1px solid var(--line)}
+  .facts div{display:flex;justify-content:space-between;gap:20px;padding:15px 2px;border-bottom:1px solid var(--soft);font-size:15px}
+  .facts span{color:var(--grey);letter-spacing:.14em;font-size:13px;padding-top:2px;white-space:nowrap}
+  footer{border-top:2px solid var(--line);padding:44px 0 54px;text-align:center}
+  footer .big{font-size:clamp(26px,4vw,40px);font-weight:700;letter-spacing:.06em}
+  footer p{color:var(--grey);font-size:14px;margin-top:14px}
+  .cup{width:44px;margin:0 auto 18px;display:block}
+  .cup *{stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* lightbox */
+  .lightbox{position:fixed;inset:0;background:rgba(17,17,17,.92);z-index:50;display:none;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
+  .lightbox.show{display:flex}
+  .lightbox img{max-width:min(92vw,560px);max-height:92vh;object-fit:contain;border:2px solid var(--paper)}
+  .lightbox .cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:var(--paper);font-size:14px;letter-spacing:.1em}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">李佳<small>LI JIA · PORTFOLIO</small></div>
+    <nav>
+      <a href="#works">作品精选</a>
+      <a href="#domestic">国内社媒</a>
+      <a href="#overseas">海外社媒</a>
+      <a href="#videos">视频作品</a>
+      <a href="#about">关于我</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">SOCIAL MEDIA OPERATIONS</div>
+      <h1>让内容<br><span class="thin">被</span>看见。</h1>
+      <p class="lead">我是李佳。这是我的作品集。</p>
+      <div class="tags">
+        <span class="tag">海外增长</span>
+        <span class="tag">内容运营</span>
+        <span class="tag">KOL / KOC 建联</span>
+        <span class="tag">社群运营</span>
+      </div>
+    </div>
+    <div class="game" aria-label="关键词找词游戏">
+      <span class="anno anno-1">find my keywords ↘</span>
+      <span class="anno anno-2">social 在右边 →</span>
+      <div class="game-head">
+        <span class="game-title">玩个找词游戏，认识我</span>
+        <span class="game-score" id="score">找到 0 / 8</span>
+      </div>
+      <div class="board" id="board"></div>
+      <div class="wordlist" id="wordlist"></div>
+      <div class="game-foot">
+        <span class="game-tip">点单词的首、尾字母即可圈出</span>
+        <button class="hint-btn" id="hintBtn" type="button">给个提示</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div>作品精选&nbsp;&nbsp;·&nbsp;&nbsp;国内社媒运营&nbsp;&nbsp;·&nbsp;&nbsp;海外社媒运营&nbsp;&nbsp;·&nbsp;&nbsp;AI 海报&nbsp;&nbsp;·&nbsp;&nbsp;作品精选&nbsp;&nbsp;·&nbsp;&nbsp;国内社媒运营&nbsp;&nbsp;·&nbsp;&nbsp;海外社媒运营&nbsp;&nbsp;·&nbsp;&nbsp;AI 海报&nbsp;&nbsp;·&nbsp;&nbsp;</div>
+  </div>
+
+  <div class="numbers">
+    <div class="num"><div class="plat">FACEBOOK</div><b>30 个账号</b><span>单条最高 100万+ 播放</span></div>
+    <div class="num"><div class="plat">TIKTOK</div><b>3,087 粉</b><span>0—1 冷启动 · 单条 13.35万</span></div>
+    <div class="num"><div class="plat">小红书</div><b>1.1万 粉</b><span>图文单篇 20万+ 阅读</span></div>
+    <div class="num"><div class="plat">KOL / KOC</div><b>100+ / 月</b><span>每月触达达人</span></div>
+  </div>
+
+  <!-- 01 WORKS -->
+  <section id="works">
+    <div class="sec-head"><span class="sec-no">01</span><h2>作品精选</h2><span class="sec-en">SELECTED WORKS</span></div>
+    <div class="posters-head" style="margin-top:26px">
+      <h3>社媒运营成果</h3>
+    </div>
+
+    <div class="notes">
+      <article class="note-card" id="note1">
+        <div class="lightboxable" data-cap="无广推荐，天津美食大合集！— 笔记封面">
+          <img class="note-cover-img" src="assets/note-tianjin-collection.jpg" alt="天津不踩雷美食合集笔记封面">
+        </div>
+        <div class="note-body">
+          <div class="meta">XIAOHONGSHU · @万一好吃呢</div><h3>无广推荐，天津美食大合集！（用心整理版）</h3><div class="note-stats"><span>点赞 <b>6496</b></span><span>收藏 <b>6329</b></span><span>评论 <b>71</b></span></div>
+          <div class="note-actions">
+            <button class="card-link toggle-note" type="button">展开读正文 ↓</button>
+            <a class="card-link" href="https://www.xiaohongshu.com/discovery/item/67b06e92000000001703a2ac?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABqFdGwWMPy8HwNnxJ9f84BCpRH4mKNflFWwSXiV9D9J8=&amp;xsec_source=pc_share" target="_blank" rel="noopener">小红书原文 ↗</a>
+          </div>
+          <div class="note-text">🎉天津本地人推荐宝藏小店
+✅一个烂人和祝小姐开的餐厅：五大道附近，离商圈哪里都不远，店内装修环境很好，文案很有创意，很适合情侣约会、闺蜜打卡拍照。他家香辣蟹性价比极高，牛肉是清真店配送的，老板很用心，小龙虾也很入味，本人去过不低于三次，还有自酿的女士微醺果酒——既有颜值又有味道，还有大单间，团建小聚的不二选择。
+📍南开区鞍山西道275号
+
+🎉地道天津菜
+✨庆芳楼・津派融合菜：融合菜配古典国风舞蹈民乐表演，拍照打卡 yyds。津派八珍豆腐、宫保鸡丁、油泼焖子、鱼头大果子味道一绝！
+📍金钟河大街245号中国铁建广场四层
+
+✨大八珍・地道天津菜：五大道口味与性价比的天花板，老天津卫素烧茄子用独有的甜面酱炒制，香迷糊了！黄焖牛窝骨软烂入味，入口即化。
+📍和平区云南路23号
+
+晚上可以去九号温泉生活馆：室内外温泉，菜品种类丰富，天津特色海肠捞饭、烤羊腿，还有电玩城、私人影院、按摩房、台球，团建聚会好去处。
+
+PS：以上仅个人口味仅供参考，来天津旅游的宝子们可以直接拿走这份美食攻略。
+配图 10 张：滨江道/西北角/洪湖里/西湖道/五大道店铺清单长图 + 天津小吃九宫格 + 三家店菜品拼图。</div>
+        </div>
+      </article>
+
+      <article class="note-card" id="note2">
+        <div class="lightboxable" data-cap="感谢乌lala带路 — 笔记封面">
+          <img class="note-cover-img" src="assets/note-wulala.jpg" alt="感谢乌lala带路笔记封面">
+        </div>
+        <div class="note-body">
+          <div class="meta">XIAOHONGSHU · @万一好吃呢 · 置顶</div><h3>感谢乌lala带路。。确实天津是数一数二好吃的</h3><div class="note-stats" id="note2-stats"><span>阅读 <b>44.6万</b></span><span>点赞 <b>1.2万</b></span><span>收藏 <b>9238</b></span><span>评论 <b>127</b></span></div>
+          <div class="note-actions">
+            <button class="card-link toggle-note" type="button">展开读正文 ↓</button>
+            <a class="card-link" href="https://www.xiaohongshu.com/discovery/item/68940bf6000000000500962c?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABpZ8VgYatNYn2Zq1dj3qPsvDTRYbm_96p-BCkGsZLSC0=&amp;xsec_source=pc_share" target="_blank" rel="noopener">小红书原文 ↗</a>
+          </div>
+          <div class="note-text" id="note2-text">乌拉拉是真会找天津本地小吃啊！像那种藏在犄角旮旯的老面馆子都能被他挖出来。不过有些网红店确实能去打个卡，但要是排队排太久，个人觉得真没必要。主页还有不少天津本地人常去的馆子，感兴趣的话就收藏关注一波。
+#天津美食 #天津探店 #乌拉拉同款美食
+配图 17 张：封面拼图 + 8 家店各 2 张（门店信息图 + 菜品拼图，带手写风点评字幕）——必点海鲜·鲅鱼水饺、吉祥如意快餐店、大姨捞面、津门张记包子铺、清真丁记卷圈、正味斋锅巴菜、老城街小面牛杂面、穆记煎饼果子。</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="showcase">
+      <div class="tk-layout">
+        <div class="shot lightboxable" data-cap="TikTok Orange Drama 主页数据">
+          <img src="assets/tiktok-profile.jpg" alt="TikTok Orange Drama 主页截图">
+        </div>
+        <div class="tk-side">
+          <div class="showcase-head">
+            <span class="platform">TIKTOK</span>
+            <h3>Orange Drama</h3>
+          </div>
+          <div class="data-row">
+            <div><b>3,087</b><span>粉丝 · 0—1 冷启动</span></div>
+            <div><b>11.6K</b><span>总获赞</span></div>
+            <div><b>13.35万</b><span>单条最高播放</span></div>
+            <div><b>81.3K / 63.9K / 50.6K</b><span>主页前排视频播放</span></div>
+          </div>
+          <div style="padding:0 30px 26px">
+            <a class="card-link" href="https://vt.tiktok.com/ZSsEnBR5v/" target="_blank" rel="noopener">看高光片段 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="showcase">
+      <div class="showcase-head">
+        <span class="platform">FACEBOOK</span>
+        <h3>账号矩阵 · 数据展示</h3>
+        <span class="spacer"></span>
+        <span style="color:var(--grey);font-size:14px">案例展示，点图放大</span>
+      </div>
+      <div class="data-row">
+        <div><b>30 个</b><span>矩阵账号</span></div>
+        <div><b>1.3万</b><span>单号主页粉丝（下图）</span></div>
+        <div><b>7.7万</b><span>主页单条播放（下图）</span></div>
+        <div><b>100万+</b><span>矩阵单条最高播放</span></div>
+      </div>
+      <div class="fb-shots">
+        <figure>
+          <div class="shot lightboxable" data-cap="Facebook 账号主页 · 1.3万粉丝">
+            <img src="assets/facebook-home.jpg" alt="Facebook 账号主页截图" style="object-position:left top">
+          </div>
+          <figcaption><b>主页展示</b>单号 1.3 万粉丝</figcaption>
+        </figure>
+        <figure>
+          <div class="shot lightboxable" data-cap="Facebook 账号播放量">
+            <img src="assets/facebook-grid.jpg" alt="Facebook 账号视频播放量截图">
+          </div>
+          <figcaption><b>播放量展示</b>单条 2.9万—7.7万</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="posters-head" id="videos">
+      <h3>视频精选</h3>
+      <span>点缩略图切换播放</span>
+    </div>
+    <div class="player-wrap">
+      <div class="player-stage">
+        <video id="mainPlayer" controls preload="metadata" poster="assets/xiamen-food-poster.jpg" src="assets/xiamen-food.mp4"></video>
+      </div>
+      <div class="player-bar">
+        <div>
+          <div class="meta" id="playerMeta">厦门 · 美食视频</div>
+          <h3 id="playerTitle">吴红英海鲜砂锅粥</h3>
+        </div>
+        <span class="spacer"></span>
+        <a class="card-link" style="margin:0" href="https://pan.baidu.com/s/1d0bjekKXeMoOhrWT0IGbgg?pwd=kn5i" target="_blank" rel="noopener">百度网盘观看全部 ↗</a>
+      </div>
+    </div>
+    <div class="thumbs">
+      <button class="thumb active" type="button"
+        data-src="assets/xiamen-food.mp4" data-poster="assets/xiamen-food-poster.jpg"
+        data-meta="厦门 · 美食视频" data-title="吴红英海鲜砂锅粥">
+        <img src="assets/xiamen-food-poster.jpg" alt="厦门美食视频缩略图">
+        <span class="t-body"><b>吴红英海鲜砂锅粥</b><span>厦门美食探店</span></span>
+      </button>
+      <button class="thumb" type="button"
+        data-src="assets/tiktok-highlight.mp4" data-poster="assets/tiktok-highlight-poster.jpg"
+        data-meta="FACEBOOK / TIKTOK · 高光片段" data-title="矩阵账号高光片段">
+        <img src="assets/tiktok-highlight-poster.jpg" alt="高光片段视频缩略图">
+        <span class="t-body"><b>矩阵账号高光片段</b><span>自己选高光 · 自己剪</span></span>
+      </button>
+    </div>
+    <div class="posters-head">
+      <h3>AI 短剧物料制作</h3>
+      <span>ChatGPT / PS 制作，悬停看彩色，点击放大</span>
+    </div>
+    <div class="posters">
+      <figure class="poster lightboxable" data-cap="Runaway Bride — AI 短剧海报">
+        <img src="assets/poster-runaway-bride.jpg" alt="Runaway Bride 海报">
+        <figcaption>Runaway Bride</figcaption>
+      </figure>
+      <figure class="poster lightboxable" data-cap="Repairman Dad — AI 短剧海报">
+        <img src="assets/poster-repairman-dad.jpg" alt="Repairman Dad 海报">
+        <figcaption>Repairman Dad</figcaption>
+      </figure>
+      <figure class="poster lightboxable" data-cap="Oops! My Fake Husband — AI 短剧海报">
+        <img src="assets/poster-oops-pregnant.jpg" alt="Oops My Fake Husband 海报">
+        <figcaption>Oops! My Fake Husband</figcaption>
+      </figure>
+      <figure class="poster lightboxable" data-cap="The Dragon King's Secret Twins — AI 短剧海报">
+        <img src="assets/poster-dragon-king.jpg" alt="Dragon King 海报">
+        <figcaption>The Dragon King's Secret Twins</figcaption>
+      </figure>
+    </div>
+
+  </section>
+
+  <section id="domestic">
+    <div class="sec-head"><span class="sec-no">02</span><h2>国内社媒运营</h2><span class="sec-en">DOMESTIC SOCIAL</span></div>
+    <p class="sec-intro">两个自己的小红书账号，点卡片直达主页；再加上给商家做达人与社群的实战。</p>
+    <div class="accounts">
+      <a class="account" href="https://xhslink.com/o/8pQBNorUJoq" target="_blank" rel="noopener">
+        <img src="assets/avatar-wanyi.jpg" alt="万一好吃呢头像">
+        <div>
+          <div class="meta">小红书 · 美食账号</div>
+          <h3>万一好吃呢</h3>
+          <p class="desc">天津美食图文，代表作见上方作品精选。</p>
+          <div class="result"><b>7.3万</b>赞与收藏 · 主页直达 ↗</div>
+        </div>
+      </a>
+      <a class="account" href="https://xhslink.com/o/9d6yV0NWEk7" target="_blank" rel="noopener">
+        <img src="assets/avatar-abra.jpg" alt="abraca dabra头像">
+        <div>
+          <div class="meta">小红书 · 海外搬运账号</div>
+          <h3>abraca dabra</h3>
+          <p class="desc">选题、图文、封面标题到复盘，全流程独立运营。</p>
+          <div class="result"><b>1.1万</b>粉丝 · 主页直达 ↗</div>
+        </div>
+      </a>
+    </div>
+    <div class="wide">
+      <h3>厦门拾联 · 达人 + 社群</h3>
+      <p class="desc">旅游/美食图文编辑与文案，拆解爆款标题、封面与行文结构；为商家筛选建联厦门本地 KOL/KOC，跟进发布与数据复盘；协助商家运营用户社群、发布线上活动。</p>
+      <div class="result"><b>100+</b>每月触达 KOL/KOC · <b>3 个</b>商家社群</div>
+    </div>
+  </section>
+
+  <section id="overseas">
+    <div class="sec-head"><span class="sec-no">03</span><h2>海外社媒运营</h2><span class="sec-en">OVERSEAS SOCIAL</span></div>
+    <p class="sec-intro">数字说话，介绍从简。</p>
+    <div class="big-grid">
+      <article class="big-card">
+        <div class="platform">TIKTOK · 0—1 冷启动</div>
+        <div class="big-num">3,087<small>粉丝</small></div>
+        <div class="big-sub">2 个月完成原定 3 个月目标 · 11.6K 获赞 · 单条最高 13.35万播放</div>
+        <p class="desc">独立运营：内容发布、数据复盘、短剧上架与资源管理、投放测试。</p>
+      </article>
+      <article class="big-card">
+        <div class="platform">FACEBOOK · 账号矩阵（案例展示）</div>
+        <div class="big-num">30<small>个账号</small></div>
+        <div class="big-sub">按男频 / 女频等类型分工 · 单条最高 100万+ 播放</div>
+        <p class="desc">挂链引导下载 App 并充值，参与流水分成。工作账号不公开，仅案例展示。</p>
+      </article>
+    </div>
+    <div class="wide" style="margin-top:22px">
+      <h3>自动化分发系统</h3>
+      <p class="desc">团队成员，借助 Codex 参与搭建「剪辑—上传—分发」全流程，起量初期跑通「内容—挂链—充值」闭环。</p>
+      <div class="result">支持 <b>80 个</b>账号 · 每周出单 <b>30+</b></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head"><span class="sec-no">04</span><h2>关于我</h2><span class="sec-en">ABOUT</span></div>
+    <div class="about">
+      <div>
+        <p>新闻学本科在读，2027 年 6 月毕业。国内做内容与达人社群，海外做账号矩阵与 AI 物料——把内容当产品运营，看数据、做迭代、对结果负责。</p>
+        <p>下一段实习想去海外增长、品牌内容、媒介与活动方向，找一个能长期发展的团队。</p>
+      </div>
+      <div class="facts">
+        <div><span>学校</span>天津体育学院 · 新闻学本科</div>
+        <div><span>毕业</span>2027 年 6 月</div>
+        <div><span>城市</span>杭州 · 上海</div>
+        <div><span>到岗</span>每周 5 天 · 3 个月以上</div>
+        <div><span>邮箱</span><a href="mailto:amber_lee1204@163.com">amber_lee1204@163.com</a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <svg class="cup" viewBox="0 0 44 52" aria-hidden="true">
+      <path d="M10 16 h24 l-2.6 30 H12.6 Z"/><path d="M8 16 q14 -6 28 0"/>
+      <line x1="27" y1="14" x2="34" y2="3"/><circle cx="22" cy="31" r="6"/>
+    </svg>
+    <div class="big">李佳 LI JIA</div>
+    <p>作品精选 · 国内社媒 · 海外社媒 — 谢谢你看到这里。</p>
+    <p><a href="mailto:amber_lee1204@163.com">amber_lee1204@163.com</a></p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img id="lightboxImg" alt=""><div class="cap" id="lightboxCap"></div></div>
+
+<script>
+  /* ---------- word search game ---------- */
+  const WORDS = [
+    {w:'CONTENT', r:0, c:0, dr:0, dc:1},
+    {w:'SOCIAL',  r:1, c:9, dr:1, dc:0},
+    {w:'VIDEO',   r:2, c:1, dr:1, dc:1},
+    {w:'GROWTH',  r:9, c:0, dr:0, dc:1},
+    {w:'KOL',     r:4, c:0, dr:1, dc:0},
+    {w:'BRAND',   r:7, c:4, dr:0, dc:1},
+    {w:'DATA',    r:1, c:7, dr:1, dc:0},
+    {w:'EDIT',    r:8, c:6, dr:0, dc:1},
+  ];
+  const N = 10, board = document.getElementById('board');
+  const filler = 'xqzjkwvbnmpyfhgduaeiosrtlnc';
+  let seed = 42; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const grid = Array.from({length:N}, () => Array.from({length:N}, () => filler[Math.floor(rnd()*filler.length)]));
+  WORDS.forEach(({w,r,c,dr,dc}) => { for (let i=0;i<w.length;i++) grid[r+dr*i][c+dc*i] = w[i].toLowerCase(); });
+  const cells = [];
+  for (let r=0;r<N;r++) for (let c=0;c<N;c++) {
+    const d = document.createElement('div');
+    d.className = 'cell'; d.textContent = grid[r][c]; d.dataset.r = r; d.dataset.c = c;
+    board.appendChild(d); cells.push(d);
+  }
+  const cellAt = (r,c) => cells[r*N+c];
+  const listEl = document.getElementById('wordlist');
+  WORDS.forEach(({w}) => { const s=document.createElement('span'); s.textContent=w; s.id='wl-'+w; listEl.appendChild(s); });
+  let pick = null, foundCount = 0;
+  const score = document.getElementById('score');
+  function markFound(word) {
+    const {w,r,c,dr,dc} = word;
+    for (let i=0;i<w.length;i++) cellAt(r+dr*i, c+dc*i).classList.add('found');
+    document.getElementById('wl-'+w).classList.add('done');
+    foundCount++; score.textContent = '找到 ' + foundCount + ' / ' + WORDS.length;
+    if (foundCount === WORDS.length) score.textContent = '全部找到，这就是我 ✓';
+  }
+  board.addEventListener('click', e => {
+    const cell = e.target.closest('.cell'); if (!cell) return;
+    const r = +cell.dataset.r, c = +cell.dataset.c;
+    if (!pick) { pick = {r,c}; cell.classList.add('pick'); return; }
+    cellAt(pick.r, pick.c).classList.remove('pick');
+    const hit = WORDS.find(({w,r:wr,c:wc,dr,dc}) => {
+      const er = wr + dr*(w.length-1), ec = wc + dc*(w.length-1);
+      return !document.getElementById('wl-'+w).classList.contains('done') &&
+        ((pick.r===wr && pick.c===wc && r===er && c===ec) || (pick.r===er && pick.c===ec && r===wr && c===wc));
+    });
+    if (hit) markFound(hit);
+    pick = null;
+  });
+  document.getElementById('hintBtn').addEventListener('click', () => {
+    const next = WORDS.find(({w}) => !document.getElementById('wl-'+w).classList.contains('done'));
+    if (!next) return;
+    const {w,r,c,dr,dc} = next, els = [];
+    for (let i=0;i<w.length;i++) { const el = cellAt(r+dr*i, c+dc*i); el.classList.add('hint'); els.push(el); }
+    setTimeout(() => els.forEach(el => el.classList.remove('hint')), 1600);
+  });
+
+  /* ---------- note expand ---------- */
+  document.querySelectorAll('.toggle-note').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.note-card');
+      const open = card.classList.toggle('open');
+      btn.textContent = open ? '收起正文 ↑' : '展开读正文 ↓';
+    });
+  });
+
+
+  /* ---------- video player ---------- */
+  const player = document.getElementById('mainPlayer');
+  const pMeta = document.getElementById('playerMeta'), pTitle = document.getElementById('playerTitle');
+  document.querySelectorAll('.thumb').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.thumb').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      player.src = t.dataset.src;
+      player.poster = t.dataset.poster;
+      pMeta.textContent = t.dataset.meta;
+      pTitle.textContent = t.dataset.title;
+      player.play().catch(() => {});
+    });
+  });
+
+  /* ---------- lightbox ---------- */
+  const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightboxImg'), lbCap = document.getElementById('lightboxCap');
+  document.querySelectorAll('.lightboxable').forEach(el => {
+    el.addEventListener('click', () => {
+      const img = el.querySelector('img'); if (!img) return;
+      lbImg.src = img.src; lbCap.textContent = el.dataset.cap || '';
+      lb.classList.add('show');
+    });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('show'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('show'); });
+</script>
+</body>
+</html>
